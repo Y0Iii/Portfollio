@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Julius Serrano Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: linear-gradient(180deg, #70c5ce 0%, #5a99d4 100%);
+    font-family: 'Press Start 2P', cursive, monospace;
+    color: #fff;
+    min-height: 100vh;
+    padding: 30px 0;
+  }
+  a {
+    color: #ffaa00;
+    text-decoration: none;
+  }
+  a:hover, a:focus {
+    text-decoration: underline;
+    color: #ffcc33;
+    outline: none;
+  }
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #c22c24; /* Mario Red */
+    border: 12px solid #fedc56; /* Yellow border */
+    filter: drop-shadow(4px 4px 0 #202020);
+    box-shadow:
+      inset 0 0 0 6px #6f1e18,
+      6px 6px 0 #202020;
+  }
+  /* Navigation style */
+  nav {
+    background: repeating-linear-gradient(
+      45deg,
+      #d33e3a,
+      #d33e3a 10px,
+      #bf2e29 10px,
+      #bf2e29 20px
+    );
+    border-bottom: 6px solid #fedc56;
+    box-shadow: inset 0 0 5px #8b1e1a;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 16px 0;
+    flex-wrap: nowrap;
+  }
+  nav ul li a {
+    color: #fedc56;
+    font-size: 12px;
+    letter-spacing: 2px;
+    padding-bottom: 6px;
+    border-bottom: 4px solid transparent;
+    transition: border-color 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
+  }
+  nav ul li a:hover,
+  nav ul li a:focus {
+    border-bottom-color: #fff;
+    color: #ffffff;
+  }
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 36px;
+    background: #ffe520;
+    border-bottom: 6px solid #c22c24;
+    box-shadow: inset 0 0 10px #ad8a00;
+  }
+  /* Profile container at 40% width */
+  .profile-section {
+    flex: 0 0 40%;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+  .profile-photo {
+    width: 120px;
+    height: 120px;
+    border: 6px solid #c22c24;
+    background: repeating-linear-gradient(
+      45deg,
+      #fedc56,
+      #fedc56 8px,
+      #c22c24 8px,
+      #c22c24 16px
+    );
+    border-radius: 8px;
+    overflow: hidden;
+    filter: drop-shadow(3px 3px 0 #201a17);
+    flex-shrink: 0;
+  }
+  .profile-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+  }
+  .profile-text {
+    flex: 1;
+  }
+  .profile-text h1 {
+    font-size: 1.8rem;
+    color: #c22c24;
+    text-shadow:
+      2px 2px 0 #ffe520,
+      3px 3px 0 #6b1b14;
+  }
+  .profile-text h2 {
+    font-size: 0.8rem;
+    color: #6b1b14;
+    font-style: italic;
+    margin-top: 6px;
+    letter-spacing: 1.5px;
+  }
+  /* Section styles */
+  section {
+    margin: 32px 40px;
+    background: #ffef8f;
+    border: 6px solid #c22c24;
+    padding: 28px 24px;
+    border-radius: 12px;
+    filter: drop-shadow(5px 5px 0 #8b5115);
+  }
+  section h3 {
+    font-size: 14px;
+    color: #c22c24;
+    text-shadow:
+      2px 2px 0 #ffe520;
+    margin-bottom: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border-bottom: 4px solid #c22c24;
+    padding-bottom: 6px;
+    width: max-content;
+    font-weight: 700;
+  }
+  #about p {
+    color: #462505;
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.03em;
+  }
+  /* Tech Stack */
+  #techstack .logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    justify-content: center;
+    background: transparent;
+    padding: 0;
+  }
+  #techstack .logos img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: none !important;
+    cursor: default;
+    image-rendering: pixelated;
+    border: none;
+    border-radius: 0;
+    transition: transform 0.2s ease;
+    background: transparent;
+    padding: 0;
+  }
+  #techstack .logos img:hover {
+    transform: scale(1.3) rotate(-8deg);
+    filter: drop-shadow(0 0 6px #c22c24);
+  }
+  /* Project */
+  #projects .project-card {
+    display: flex;
+    flex-wrap: wrap;
+    background: #fdef87;
+    border: 6px solid #c22c24;
+    border-radius: 12px;
+    overflow: hidden;
+    filter: drop-shadow(6px 6px 0 #c5800b);
+  }
+  #projects .project-image {
+    flex: 2 1 60%;
+    min-width: 280px;
+    overflow: hidden;
+  }
+  #projects .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+    object-position: top center;
+    transition: transform 0.5s ease;
+  }
+  #projects .project-image img:hover {
+    transform: scale(1.1);
+    cursor: pointer;
+  }
+  #projects .project-details {
+    flex: 1 1 40%;
+    padding: 1.4rem 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  #projects .project-details h4 {
+    font-size: 12px;
+    color: #c22c24;
+    text-shadow: 1px 1px 0 #ffe520;
+    margin-bottom: 8px;
+    letter-spacing: 3px;
+  }
+  #projects .project-details p {
+    color: #462505;
+    font-size: 9px;
+    line-height: 1.3;
+  }
+  /* Snake Game */
+  #snakegame {
+    margin: 32px 40px;
+    background: #ffef8f;
+    border: 6px solid #c22c24;
+    border-radius: 12px;
+    filter: drop-shadow(5px 5px 0 #8b5115);
+    padding: 20px 24px 28px 24px;
+    text-align: center;
+  }
+  #snakegame h3 {
+    font-size: 14px;
+    color: #c22c24;
+    text-shadow: 2px 2px 0 #ffe520;
+    margin-bottom: 14px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    border-bottom: 4px solid #c22c24;
+    padding-bottom: 6px;
+    width: max-content;
+    font-weight: 700;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #game-container {
+    margin-top: 16px;
+    display: inline-block;
+    background: #201a17;
+    border: 4px solid #c22c24;
+    border-radius: 8px;
+    box-shadow: inset 0 0 8px #6b1b14;
+  }
+  canvas {
+    display: block;
+    background-color: #130f0e;
+    image-rendering: pixelated;
+    border-radius: 4px;
+  }
+  #playButton {
+    margin-top: 15px;
+    background-color: #c22c24;
+    color: #ffef8f;
+    border: 3px solid #fedc56;
+    border-radius: 4px;
+    font-family: 'Press Start 2P', cursive, monospace;
+    font-size: 10px;
+    padding: 10px 24px;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #201a17;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  #playButton:hover, #playButton:focus {
+    background-color: #ffcc3f;
+    color: #b33321;
+    outline: none;
+  }
+  #gameMessage {
+    margin-top: 12px;
+    color: #c22c24;
+    font-size: 10px;
+    letter-spacing: 2px;
+    height: 20px;
+    font-weight: 700;
+  }
+  /* Mobile snake control buttons container */
+  #mobileControls {
+    margin-top: 18px;
+    display: none; /* hidden by default */
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+  }
+  .controlButton {
+    width: 48px;
+    height: 48px;
+    background-color: #c22c24;
+    border: 3px solid #fedc56;
+    border-radius: 6px;
+    color: #ffef8f;
+    font-size: 24px;
+    font-weight: 700;
+    font-family: 'Press Start 2P', cursive, monospace;
+    cursor: pointer;
+    box-shadow: 2px 2px 0 #201a17;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.1s ease;
+    user-select: none;
+  }
+  .controlButton:hover, .controlButton:focus {
+    background-color: #ffcc3f;
+    color: #b33321;
+    outline: none;
+  }
+  /* Arrange buttons in arrow shape */
+  #mobileControls {
+    flex-wrap: wrap;
+    max-width: 160px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #upBtn {
+    grid-column: 2;
+  }
+  #leftBtn, #rightBtn {
+    margin-top: 10px;
+  }
+  .row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  /* Contacts */
+  #contacts .contact-list {
+    list-style: none;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+  #contacts .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 10px;
+    margin-bottom: 12px;
+    color: #6b1b14;
+  }
+  #contacts .contact-list li svg {
+    fill: #c22c24;
+    min-width: 20px;
+    min-height: 20px;
+    filter: drop-shadow(1px 1px 0 #ffe520);
+    image-rendering: pixelated;
+  }
+
+  /* Responsive */
+  @media (max-width: 750px) {
+    nav ul {
+      gap: 12px;
+      padding: 12px 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    nav ul li a {
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      white-space: normal;
+    }
+
+    header {
+      flex-direction: column;
+      text-align: center;
+      padding: 16px 24px;
+      gap: 16px;
+    }
+    .profile-section {
+      flex: 1 1 100%;
+      justify-content: center;
+      gap: 12px;
+    }
+    .profile-photo {
+      margin-bottom: 12px;
+      width: 100px;
+      height: 100px;
+    }
+    .profile-text h1 {
+      font-size: 1.4rem;
+    }
+    .profile-text h2 {
+      font-size: 0.7rem;
+    }
+    section {
+      margin: 24px 20px;
+      padding: 20px 16px;
+      border-width: 5px;
+      border-radius: 8px;
+    }
+    section h3 {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      margin-bottom: 10px;
+      padding-bottom: 4px;
+      border-bottom-width: 3px;
+    }
+    #about p {
+      font-size: 8.5px;
+    }
+    #techstack .logos {
+      gap: 14px;
+    }
+    #techstack .logos img {
+      width: 40px;
+      height: 40px;
+    }
+    #projects .project-card {
+      flex-direction: column;
+    }
+    #projects .project-image,
+    #projects .project-details {
+      flex-basis: 100%;
+    }
+    #projects .project-image img {
+      height: 190px;
+    }
+    #projects .project-details h4 {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      margin-bottom: 6px;
+    }
+    #projects .project-details p {
+      font-size: 8.5px;
+    }
+    #snakegame {
+      margin: 24px 20px;
+      padding: 16px 16px 24px 16px;
+    }
+    #game-container {
+      width: 280px;
+      height: 280px;
+      border-width: 3px;
+    }
+    #playButton {
+      font-size: 9px;
+      padding: 8px 20px;
+      border-width: 2px;
+      margin-top: 12px;
+    }
+    #gameMessage {
+      font-size: 9px;
+      height: 18px;
+      letter-spacing: 1.5px;
+    }
+    #contacts .contact-list li {
+      font-size: 9px;
+      gap: 8px;
+    }
+    #contacts .contact-list li svg {
+      min-width: 18px;
+      min-height: 18px;
+    }
+    /* Show mobile controls on small screens */
+    #mobileControls {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 160px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-top: 18px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+  }
+  @media (min-width: 751px) {
+    /* Hide mobile controls on larger screens */
+    #mobileControls {
+      display: none !important;
+    }
+  }
+  @media (min-width: 1600px) {
+    .container {
+      max-width: 1200px;
+    }
+    .profile-section {
+      flex: 0 0 40%;
+    }
+    .profile-photo {
+      width: 150px;
+      height: 150px;
+    }
+    header {
+      padding: 40px 60px;
+    }
+    .profile-text h1 {
+      font-size: 2.5rem;
+    }
+    .profile-text h2 {
+      font-size: 1.1rem;
+    }
+    section {
+      margin: 48px 80px;
+      padding: 40px 32px;
+      border-width: 8px;
+      border-radius: 20px;
+    }
+    section h3 {
+      font-size: 18px;
+      letter-spacing: 6px;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom-width: 5px;
+    }
+    #about p {
+      font-size: 14px;
+    }
+    #techstack .logos {
+      gap: 28px;
+    }
+    #techstack .logos img {
+      width: 62px;
+      height: 62px;
+    }
+    #projects .project-card {
+      box-shadow: 8px 8px 0 #c5800b;
+    }
+    #projects .project-image img {
+      height: 350px;
+    }
+    #projects .project-details h4 {
+      font-size: 16px;
+      letter-spacing: 5px;
+    }
+    #projects .project-details p {
+      font-size: 13px;
+    }
+    #snakegame {
+      margin: 48px 80px;
+      padding: 40px 32px 40px 32px;
+    }
+    #game-container {
+      width: 400px;
+      height: 400px;
+      border-width: 5px;
+    }
+    #playButton {
+      font-size: 12px;
+      padding: 14px 36px;
+    }
+    #gameMessage {
+      font-size: 12px;
+      height: 24px;
+      letter-spacing: 3px;
+    }
+    #contacts .contact-list li {
+      font-size: 14px;
+      gap: 16px;
+    }
+    #contacts .contact-list li svg {
+      min-width: 28px;
+      min-height: 28px;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="container" role="main" aria-label="Julius Serrano Portfolio">
+    <nav role="navigation" aria-label="Main navigation">
+      <ul>
+        <li><a href="#about" tabindex="1">About</a></li>
+        <li><a href="#techstack" tabindex="2">Tech Stack</a></li>
+        <li><a href="#projects" tabindex="3">Project</a></li>
+        <li><a href="#snakegame" tabindex="4">Snake Game</a></li>
+        <li><a href="#contacts" tabindex="5">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="profile-section">
+        <div class="profile-photo" title="Julius Serrano">
+          <img src="DSC_0433.JPG" alt="Julius Serrano Profile Photo" />
+        </div>
+        <div class="profile-text">
+          <h1>Julius Serrano</h1>
+          <h2>Game Developer</h2>
+        </div>
+      </div>
+    </header>
+
+    <section id="about" tabindex="0">
+      <h3>About</h3>
+      <p>
+        Hello! I’m Julius Serrano, a passionate game developer focused on crafting immersive and engaging gaming experiences. I specialize in game design, programming, and interactive storytelling. With a strong foundation in multiple programming languages and game engines, I strive to create games that captivate players and bring innovative ideas to life.
+      </p>
+    </section>
+
+    <section id="techstack" tabindex="0">
+      <h3>Tech Stack</h3>
+      <div class="logos" aria-label="Technology logos">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python Logo" title="Python" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java Logo" title="Java" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="C# Logo" title="C#" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/1/19/Unity_Technologies_logo.svg" alt="Unity Game Engine Logo" title="Unity Game Engine" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5 Logo" title="HTML5" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3 Logo" title="CSS3" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript Logo" title="JavaScript" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" alt="Photoshop Logo" title="Adobe Photoshop" />
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" alt="Visual Studio Logo" title="Visual Studio" />
+        <img src="https://smackstudio.com/wp-content/uploads/2021/03/Logo-Header.png" alt="SmackStudio Logo" title="SmackStudio (from Steam)" style="width:55px; height:31px; border-radius: 6px; object-fit: cover; background: transparent;" />
+      </div>
+    </section>
+
+    <section id="projects" tabindex="0">
+      <h3>Project</h3>
+      <div class="project-card" role="region" aria-label="Featured project">
+        <div class="project-image">
+          <img src="Screenshot 2025-02-06 154416.png" alt="Project Screenshot" />
+        </div>
+        <div class="project-details">
+          <h4>The Rise of Bathala</h4>
+          <p>
+            A captivating 2D fighting game combining pixel art and immersive storytelling. Built using Unity, the game features challenging quizzes about Philippine Gods, dynamic fights, and an engaging narrative that keeps players hooked from start to finish.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="snakegame" tabindex="0">
+      <h3>Snake Game</h3>
+      <div id="game-container">
+        <canvas id="gameCanvas" width="320" height="320" aria-label="Snake game canvas"></canvas>
+      </div>
+      <button id="playButton" aria-label="Play snake game">Play</button>
+      <div id="mobileControls" aria-label="Mobile snake control buttons">
+        <button id="upBtn" class="controlButton" aria-label="Up arrow button">▲</button>
+        <div class="row">
+          <button id="leftBtn" class="controlButton" aria-label="Left arrow button">◄</button>
+          <button id="downBtn" class="controlButton" aria-label="Down arrow button">▼</button>
+          <button id="rightBtn" class="controlButton" aria-label="Right arrow button">►</button>
+        </div>
+      </div>
+      <div id="gameMessage" role="alert" aria-live="assertive"></div>
+    </section>
+
+    <section id="contacts" tabindex="0">
+      <h3>Contact</h3>
+      <ul class="contact-list">
+        <li>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 12.71l11.985-8.713h-23.97zm0 2.57l-12-8.713v15.426h24v-15.426z"/></svg>
+          <a href="mailto:sjulius351@gmail.com">sjulius351@gmail.com</a>
+        </li>
+        <li>
+          <svg aria-hidden="true" focusable="false" data-prefix="fab" data-icon="github" class="svg-inline--fa fa-github fa-w-16" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512" width="24" height="24"><path fill="#c22c24" d="M165.9 397.4c0 2-2.3 3.6-5.3 3.2-25.9-5.5-46.9-27.5-56.1-44.1-4.7-8.8 2-11 6.2-11 2.1-.1 4.4.7 6.7 2.1 22 13.5 35.3 21.6 53.5 27.6 3.9 1.4 7.3 3.2 10 6.6-3.1 1.1-6.7 1.7-10.4 1.7zm36.9-12.1c-.6 2.2-4.8 1.6-9.7-.9-11.7-6.5-22.9-17.8-30.2-33.8-2.8-7-4-12.8-4.6-15.3 3.7-1.1 7.4-2.4 11.1-3.7 1.2 1.9 4.4 5.6 9.4 8.6 4.1 2.5 12.3 6.5 22.3 9.1-3-.3-6-.3-8.9.3zm76.2 8.3c2.6 3.3 6.1 5 10.1 3.8 19.2-6 38.3-17.1 56.6-32.9 2.4-1.8 3.9-4.5 3-7.5-11.5-35.5-33.5-57.6-64.2-62.9-5.6-1.1-10.6-1.5-16.1-2.2-1.9-4-.1-9-1.1-14-.8-3.5-4-5.8-6.7-8.6-2.1 2.8-3.6 6-3.9 9.5-.1 1.5.2 2.9.6 4.3-3.8 1-7.3 2.3-10.7 3.7 1.5-2.5 3.5-4.7 6.7-7.1 3.3-2.4 6.8-4.5 11-7 2.7-1.5 6.2-4.2 10.1-7.1 18 15.3 28.9 39.3 28.2 71.6-15.6-14.6-33.6-25.1-56-31.1zm-141.8 15l7.4 3.6c-8 12.2-15 26.4-20.7 41.8l-5-2.4 18.3-42.9zm-30.1-6.3c1.4 5.1 3.1 9.8 5 14-1.1.4-2.2.9-3.1 1.7l-14.1 8.8c-3.4 2.4-6.4 5.5-10.4 7.7-6.5 3.5-15.5 7-21 7.9l-9.3 1.9c.4-.5 3.1-3.4 6.2-7.8 8-12.8 15-27.5 20.4-43.7zm31.4 92.4c-2.8-.2-7.5-.3-12.1-5.3-16-16-33.1-32.1-41.7-63.6-1-4-2.7-11-2.7-12.1 5.4-6 14.3-12 23.7-14.4 14 .2 27.4 1.5 37.5 10.9 13 12 10.8 28.9 10.4 40-1 6.8-.7 12.6-.7 13.7-6.7 1.4-12.9 2.2-20.1 2.2zm85.8-37.7l-7.5 12.7c-1.5-5.8-2.6-11.4-3.5-16.6l5.7-7.1 5.3 11zm11.8-39.3l-8 10.6-.4-7.6 8.4-3zm-56.8 2.7l6.7 10.4c-3.6-2.1-7.5-4.1-13.7-4.4-6.2-.3-10.8 1-14.4 2.6zm18.9-9.9l8.7 11.3c-5-3.1-9-6.2-16.2-7.3s-15.9-.4-15.9-.4l-3.5-8.8zm-86 6.3l.1-14.3c.2 0 7.6 4.3 13.3 8.2-5 1.3-11.4 5.3-13.4 6zm-4.7-12c1.4-1 2.5-1.9 3.3-2.6-1.2-.2-2.4-.4-3.4-.4-7.3 0-15.9 3.2-18.7 4.6zm8.3-17.3c1.6-1.3 3-2.5 4.3-3.7-10.2-3.4-14.5-3.5-21.2-3.3-4.9.2-11.5.7-13.7 1.2 2.6.5 12.3 3.5 17.9 6.8 3.9 2.5 8.7 5.7 12.7 8.8zm20.7-11c0-1.9-1-4.4-4.3-7.7 9.3-3.1 19.5-4.3 31.3-4.3 14.8 0 33 .3 40.2 1.1-2.8 1.1-11 10.9-15.7 16.1-6 7.1-10.6 13.5-14 20.2-4.7 10.3-2.1 18.6-5.7 25.5-3.3 6.2-9 9.6-15.6 9.3-5.5-.1-18.2-1.1-24-7.6-4.5-5.5-1.7-13.4 1.3-19.3 2.7-5.2 8.6-13.9 12.9-20.8 3-5 3.9-8.6 4.6-11.3z"/></svg>
+          <a href="https://www.linkedin.com/in/julius-serrano-328a68337/" target="_blank" rel="noopener" aria-label="LinkedIn Profile">linkedin.com/in/julius-serrano-328a68337/</a>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+<script>
+  (() => {
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const playButton = document.getElementById('playButton');
+    const gameMessage = document.getElementById('gameMessage');
+    const upBtn = document.getElementById('upBtn');
+    const downBtn = document.getElementById('downBtn');
+    const leftBtn = document.getElementById('leftBtn');
+    const rightBtn = document.getElementById('rightBtn');
+
+    const gridSize = 16; // size of one square in pixels
+    const tileCount = canvas.width / gridSize;
+
+    let snake = [];
+    let direction = {x: 1, y: 0}; // start moving right
+    let apple = {x: 0, y: 0};
+    let gameLoopId = null;
+    let score = 0;
+    let gameOver = false;
+
+    function randomPos() {
+      return Math.floor(Math.random() * tileCount);
+    }
+
+    function placeApple() {
+      do {
+        apple.x = randomPos();
+        apple.y = randomPos();
+      } while (snake.some(s => s.x === apple.x && s.y === apple.y));
+    }
+
+    function resetGame() {
+      snake = [{x: 8, y: 8}, {x: 7, y: 8}, {x:6, y:8}];
+      direction = {x: 1, y: 0};
+      placeApple();
+      score = 0;
+      gameOver = false;
+      gameMessage.textContent = '';
+    }
+
+    function draw() {
+      ctx.fillStyle = '#130f0e'; // background blackish
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // draw apple
+      ctx.fillStyle = '#c22c24'; // red apple
+      ctx.fillRect(apple.x * gridSize, apple.y * gridSize, gridSize, gridSize);
+
+      // draw snake
+      for(let i = 0; i < snake.length; i++) {
+        const part = snake[i];
+        ctx.fillStyle = i === 0 ? '#fedc56' : '#ffbf00'; // head yellow, body orange
+        ctx.fillRect(part.x * gridSize, part.y * gridSize, gridSize, gridSize);
+      }
+    }
+
+    function update() {
+      if (gameOver) {
+        clearInterval(gameLoopId);
+        gameLoopId = null;
+        gameMessage.textContent = `Game Over! Score: ${score}`;
+        playButton.textContent = 'Play Again';
+        return;
+      }
+
+      // move snake head
+      const head = {...snake[0]};
+      head.x += direction.x;
+      head.y += direction.y;
+
+      // check walls collisions
+      if(head.x < 0 || head.x >= tileCount || head.y < 0 || head.y >= tileCount) {
+        gameOver = true;
+        return;
+      }
+      // check self collision
+      if (snake.some((seg) => seg.x === head.x && seg.y === head.y)) {
+        gameOver = true;
+        return;
+      }
+
+      snake.unshift(head);
+
+      // check if apple eaten
+      if(head.x === apple.x && head.y === apple.y) {
+        score++;
+        placeApple();
+      } else {
+        snake.pop();
+      }
+
+      draw();
+    }
+
+    function setDirection(newDir) {
+      // Prevent reverse direction
+      if((direction.x === 1 && newDir.x === -1) ||
+         (direction.x === -1 && newDir.x === 1) ||
+         (direction.y === 1 && newDir.y === -1) ||
+         (direction.y === -1 && newDir.y === 1)) {
+           return;
+         }
+      direction = newDir;
+    }
+
+    function keyDown(event) {
+      switch(event.key) {
+        case 'ArrowUp':
+          setDirection({x: 0, y: -1});
+          break;
+        case 'ArrowDown':
+          setDirection({x: 0, y: 1});
+          break;
+        case 'ArrowLeft':
+          setDirection({x: -1, y: 0});
+          break;
+        case 'ArrowRight':
+          setDirection({x: 1, y: 0});
+          break;
+      }
+    }
+
+    function startGame() {
+      if(gameLoopId) {
+        clearInterval(gameLoopId);
+      }
+      resetGame();
+      draw();
+      playButton.textContent = 'Playing... Use arrow keys or buttons';
+      gameMessage.textContent = '';
+      gameLoopId = setInterval(update, 100);
+      playButton.disabled = true;
+      setTimeout(() => {
+        playButton.disabled = false;
+        playButton.textContent = 'Restart';
+      }, 2000);
+    }
+
+    playButton.addEventListener('click', () => {
+      startGame();
+    });
+
+    upBtn.addEventListener('click', () => setDirection({x: 0, y: -1}));
+    downBtn.addEventListener('click', () => setDirection({x: 0, y: 1}));
+    leftBtn.addEventListener('click', () => setDirection({x: -1, y: 0}));
+    rightBtn.addEventListener('click', () => setDirection({x: 1, y: 0}));
+
+    window.addEventListener('keydown', keyDown);
+
+    // Initial draw
+    draw();
+  })();
+</script>
+</body>
+</html>
